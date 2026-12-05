@@ -1,0 +1,48 @@
+# Bekarys Perdebaev — personal website
+
+Personal site in Kazakh, Russian and English. Built for TSIS #01 (Software Engineering, KBTU).
+
+## Project structure
+
+```
+build.mjs              builds public/ from src/ (checks that all languages have the same keys)
+src/
+  content/             all visible text: kk.json, ru.json, en.json
+  render.mjs           HTML markup of every page
+  map.mjs              dot map of Kazakhstan (Education section)
+  data/KAZ.geo.json    country outline used by map.mjs
+  icons/               brand icons (Simple Icons), inlined into the pages
+public/                the finished site, uploaded to hosting as is
+  index.html           (generated) sends visitors to their language (saved choice, then browser language)
+  kk/ ru/ en/          (generated) one page per language; edit src/, not these files
+  404.html             (generated) error page
+  .htaccess            HTTPS redirect, security headers, caching
+  assets/
+    css/               style.css (design, light/dark themes), fonts.css
+    js/                theme-init.js, main.js, lang-redirect.js
+    fonts/             self-hosted woff2 fonts
+    media/             project video and its poster
+    favicon.svg
+```
+
+No frameworks and no npm dependencies. The build needs Node.js 18 or newer.
+
+## Commands
+
+```bash
+node build.mjs                                   # rebuild public/ after any change
+python3 -m http.server 8737 --directory public   # preview at http://localhost:8737
+```
+
+## Deploy (InfinityFree)
+
+Upload the contents of `public/` (including `.htaccess`) into `htdocs/`. Then set
+`SITE_URL` in `build.mjs` to the HTTPS address, rebuild and upload again
+so canonical and hreflang links become absolute.
+
+## Credits
+
+- Icons: [Simple Icons](https://simpleicons.org) (CC0 1.0).
+- Fonts: Unbounded, Onest, JetBrains Mono (SIL Open Font License), self-hosted.
+- Project video (`public/assets/media/`): made by the author with [GitDiagram](https://gitdiagram.com) from the cloud-safe-vault repository.
+- Map outline: Natural Earth (public domain), via [world.geo.json](https://github.com/johan/world.geo.json).
