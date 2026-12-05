@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { renderPage, renderRoot, renderNotFound } from './src/render.mjs';
 import { buildMap } from './src/map.mjs';
 
-// Set this to the public HTTPS address after deployment, e.g. 'https://yourname.free.nf'.
-// When set, canonical, hreflang and og:url tags use absolute URLs.
+// Public HTTPS address of the site, used for canonical, hreflang and og:url tags.
+// Leave it empty to build without a domain (for example in a fork): those tags are then left out.
 export const SITE_URL = 'https://beksh-velikiy.kesug.com';
 
 const LANGS = ['kk', 'ru', 'en'];

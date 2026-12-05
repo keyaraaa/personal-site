@@ -1,9 +1,9 @@
 // Automated checks for the built site. No dependencies: uses node:test (Node 18+).
-// Run: node build.mjs && node --test tests/
+// Run: node build.mjs && node --test tests/site.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 
 const LANGS = ['kk', 'ru', 'en'];
 const PUBLIC = 'public';
@@ -140,6 +140,8 @@ test('T14 .htaccess forces HTTPS and sets a strict Content-Security-Policy', () 
   const csp = htaccess.match(/Content-Security-Policy "([^"]+)"/)?.[1] || '';
   assert.match(csp, /default-src 'self'/);
   assert.ok(!/unsafe-inline|unsafe-eval/.test(csp), 'no unsafe-inline or unsafe-eval');
+  assert.match(csp, /object-src 'none'/);
+  assert.match(htaccess, /Strict-Transport-Security "max-age=\d+"/);
   assert.match(htaccess, /ErrorDocument 404 \/404\.html/);
 });
 
@@ -170,7 +172,22 @@ test('T18 the project video has a poster and an mp4 source that exist', () => {
     const video = pages[l].match(/<video\b[\s\S]*?<\/video>/)?.[0] || '';
     const poster = video.match(/poster="([^"?]+)/)?.[1];
     const src = video.match(/<source[^>]*src="([^"?]+)/)?.[1];
-    assert.ok(poster && existsSync(join(PUBLIC, l, dirname('x'), poster)), `${l} poster`);
+    assert.ok(poster && existsSync(join(PUBLIC, l, poster)), `${l} poster`);
     assert.ok(src && existsSync(join(PUBLIC, l, src)), `${l} video`);
   }
+});
+
+test('T19 the Kazakh page preloads the font subset with Kazakh letters', () => {
+  assert.match(pages.kk, /unbounded-cyrillic-ext\.woff2" as="font"/);
+  assert.match(pages.kk, /onest-cyrillic-ext\.woff2" as="font"/);
+});
+
+test('T20 text in another language is marked with its own lang attribute', () => {
+  for (const l of ['kk', 'ru']) assert.match(pages[l], /<span lang="en">Literally me\.<\/span>/, l);
+  assert.match(read('index.html'), /<h1 class="picker__name" lang="kk">/);
+});
+
+test('T21 the mobile menu makes the page behind it inert', () => {
+  const js = read('assets/js/main.js');
+  assert.match(js, /el\.inert = open/);
 });

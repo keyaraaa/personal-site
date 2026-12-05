@@ -24,7 +24,7 @@
     });
   }
 
-  // ---- Language: remember the choice; the other language opens at the top ----
+  // ---- Language: remember the choice (theme-init.js opens every page at the top) ----
   document.querySelectorAll('a[data-lang]').forEach(function (link) {
     link.addEventListener('click', function () {
       store('lang', link.getAttribute('data-lang'));
@@ -53,6 +53,11 @@
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', menuBtn.getAttribute(open ? 'data-close' : 'data-open'));
     menu.hidden = !open;
+    // Keep keyboard focus inside the open menu: the page behind it cannot be reached.
+    ['main', '.site-footer', '.skip-link'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.inert = open;
+    });
     document.body.classList.toggle('menu-open', open);
     if (open) {
       var first = menu.querySelector('a');

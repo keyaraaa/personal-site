@@ -1171,10 +1171,7 @@ main:focus,
   animation: enter 0.9s var(--ease) both;
 }
 
-.enter[data-step='2'] { animation-delay: 0.08s; }
 .enter[data-step='3'] { animation-delay: 0.22s; }
-.enter[data-step='4'] { animation-delay: 0.32s; }
-.enter[data-step='5'] { animation-delay: 0.42s; }
 
 .edu__map.is-visible .map__dots {
   animation: fade 1.2s ease 0.3s both;
@@ -1193,15 +1190,15 @@ main:focus,
 }
 
 .edu__map.is-visible .map__pulse {
-  animation: travel 2.6s ease-in-out 2s 3;
+  animation: travel 2.6s ease-in-out 2s 1;
 }
 
 .edu__map.is-visible .map__pin--to .map__halo {
-  animation: ping 2.6s ease-out 3.6s 3;
+  animation: ping 2.6s ease-out 2s 1;
 }
 
 .diagram.is-running .diagram__steps::after {
-  animation: down 2.8s ease-in-out 3;
+  animation: down 2.8s ease-in-out 1;
 }
 
 @keyframes enter {

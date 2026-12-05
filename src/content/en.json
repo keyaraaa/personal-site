@@ -27,7 +27,8 @@
   "hero": {
     "first": "Bekarys",
     "last": "Perdebaev",
-    "lead": "“Shoot for the moon. Even if you miss, you'll land among the stars.” Literally me.",
+    "lead": "“Shoot for the moon. Even if you miss, you'll land among the stars.”",
+    "leadTag": "Literally me.",
     "building": "Drawing of the KBTU main building on Tole Bi Street"
   },
   "map": {
@@ -171,7 +172,7 @@
     "text": "The easiest way to reach me is Telegram.",
     "linkLabel": "Message @keyara1 on Telegram",
     "privacyTitle": "Privacy",
-    "privacy": "This site has no forms, cookies, ads or visitor counters. Fonts and icons load from this same server. Your browser stores only your chosen language and theme. I don't publish my phone number, address, grades or documents here."
+    "privacy": "This site itself has no forms, ads or visitor counters and sets no cookies; the hosting provider (InfinityFree) adds one technical cookie to filter out bots. Fonts and icons load from this same server. Your browser stores only your chosen language and theme. I don't publish my phone number, address, grades or documents here."
   },
   "footer": {
     "name": "Bekarys Perdebaev",

@@ -93,7 +93,11 @@ function head({ t, lang, langs, all, siteUrl, path, base }) {
     .filter((l) => l !== lang)
     .map((l) => `<meta property="og:locale:alternate" content="${all[l].meta.locale}">`)
     .join('\n  ');
-  const fontSubset = lang === 'en' ? 'latin' : 'cyrillic';
+  // Kazakh letters (Қ, ә, ғ, ң, ө, ү, һ) live in the cyrillic-ext subset.
+  const fontSubsets = lang === 'en' ? ['latin'] : lang === 'kk' ? ['cyrillic', 'cyrillic-ext'] : ['cyrillic'];
+  const preloads = fontSubsets
+    .flatMap((s) => ['unbounded', 'onest'].map((f) => `<link rel="preload" href="${base}assets/fonts/${f}-${s}.woff2" as="font" type="font/woff2" crossorigin>`))
+    .join('\n  ');
   return `<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(t.meta.title)}</title>
@@ -111,8 +115,7 @@ function head({ t, lang, langs, all, siteUrl, path, base }) {
   ${alternates}
   ${xDefault}
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${base}assets/fonts/unbounded-${fontSubset}.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${base}assets/fonts/onest-${fontSubset}.woff2" as="font" type="font/woff2" crossorigin>
+  ${preloads}
   <link rel="stylesheet" href="${asset(base, 'css/fonts.css')}">
   <link rel="stylesheet" href="${asset(base, 'css/style.css')}">
   <script src="${asset(base, 'js/theme-init.js')}"></script>
@@ -208,7 +211,7 @@ function hero({ t }) {
     <h1 class="hero__name enter" id="hero-title"><span>${esc(t.hero.first)}</span> <span>${esc(t.hero.last)}</span></h1>
     ${kbtuSvg(t.hero.building)}
     <div class="hero__intro enter" data-step="3">
-      <p class="hero__lead">${esc(t.hero.lead)}</p>
+      <p class="hero__lead">${esc(t.hero.lead)} <span lang="en">${esc(t.hero.leadTag)}</span></p>
     </div>
   </div>
 </section>`;
@@ -396,7 +399,7 @@ export function renderRoot({ langs, all, siteUrl }) {
 <body class="picker">
 <main class="wrap picker__main">
   <p class="label">${langs.map((l) => esc(all[l].short)).join(' · ')}</p>
-  <h1 class="picker__name">${esc(all.kk.hero.first)} ${esc(all.kk.hero.last)}</h1>
+  <h1 class="picker__name" lang="kk">${esc(all.kk.hero.first)} ${esc(all.kk.hero.last)}</h1>
   <ul class="picker__list">${links}</ul>
 </main>
 </body>
