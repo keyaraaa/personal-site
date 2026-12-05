@@ -8,7 +8,7 @@ import { buildMap } from './src/map.mjs';
 
 // Set this to the public HTTPS address after deployment, e.g. 'https://yourname.free.nf'.
 // When set, canonical, hreflang and og:url tags use absolute URLs.
-export const SITE_URL = '';
+export const SITE_URL = 'https://keyara-velikuy.ct.ws';
 
 const LANGS = ['kk', 'ru', 'en'];
 const OUT = 'public';

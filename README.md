@@ -6,6 +6,7 @@ Personal site in Kazakh, Russian and English. Built for TSIS #01 (Software Engin
 
 ```
 build.mjs              builds public/ from src/ (checks that all languages have the same keys)
+deploy.sh              uploads public/ to InfinityFree over FTP
 src/
   content/             all visible text: kk.json, ru.json, en.json
   render.mjs           HTML markup of every page
@@ -36,9 +37,15 @@ python3 -m http.server 8737 --directory public   # preview at http://localhost:8
 
 ## Deploy (InfinityFree)
 
-Upload the contents of `public/` (including `.htaccess`) into `htdocs/`. Then set
-`SITE_URL` in `build.mjs` to the HTTPS address, rebuild and upload again
-so canonical and hreflang links become absolute.
+Live site: https://keyara-velikuy.ct.ws
+
+```bash
+node build.mjs
+./deploy.sh <ftp-username>    # uploads public/ (with .htaccess) to htdocs/ over FTP; asks for the password
+```
+
+`SITE_URL` in `build.mjs` holds the HTTPS address, so canonical and hreflang links are absolute.
+SSL for the free subdomain is issued by InfinityFree automatically.
 
 ## Credits
 
