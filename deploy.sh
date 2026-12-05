@@ -2,7 +2,7 @@
 # Uploads the contents of public/ to InfinityFree (htdocs/) over FTP.
 # Usage: ./deploy.sh <ftp-username>
 # The FTP password is asked at the prompt and never saved or shown.
-set -euo pipefail
+set -uo pipefail
 cd "$(dirname "$0")"
 
 user="${1:?usage: ./deploy.sh <ftp-username>}"
@@ -16,9 +16,23 @@ cfg=$(mktemp); trap 'rm -f "$cfg"' EXIT
 chmod 600 "$cfg"
 printf 'user = "%s:%s"\n' "$user" "$esc" > "$cfg"
 
+put() { # put <file> <extra curl flags...>
+  local f=$1; shift
+  curl -sS --ftp-create-dirs --connect-timeout 20 -K "$cfg" "$@" -T "$f" "ftp://$host/htdocs/$f" </dev/null
+}
+
+failed=()
 cd public
-find . -type f ! -name .DS_Store | sed 's|^\./||' | sort | while read -r f; do
-  echo "upload $f"
-  curl -sS --ssl --ftp-create-dirs -K "$cfg" -T "$f" "ftp://$host/htdocs/$f" </dev/null
-done
+while read -r f; do
+  printf 'upload %s ... ' "$f"
+  # Encrypted FTP first; the host sometimes drops larger files over TLS (error 451),
+  # so retry once, then fall back to plain FTP for that file.
+  if put "$f" --ssl 2>/dev/null || put "$f" --ssl 2>/dev/null; then echo ok
+  elif put "$f"; then echo "ok (plain FTP)"
+  else echo FAILED; failed+=("$f"); fi
+done < <(find . -type f ! -name .DS_Store | sed 's|^\./||' | sort)
+
+if ((${#failed[@]})); then
+  echo "Not uploaded: ${failed[*]}"; exit 1
+fi
 echo "Done: public/ uploaded to $host/htdocs/"
