@@ -37,7 +37,7 @@ python3 -m http.server 8737 --directory public   # preview at http://localhost:8
 
 ## Deploy (InfinityFree)
 
-Live site: https://keyara-velikuy.ct.ws
+Live site: https://beksh-velikiy.kesug.com
 
 ```bash
 node build.mjs
