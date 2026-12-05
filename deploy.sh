@@ -19,5 +19,5 @@ done < <(find . -type f ! -name .DS_Store | sed 's|^\./||' | sort)
 
 echo "Uploading $(( ${#args[@]} / 3 )) files to $host/htdocs/ ..."
 curl -sS --ftp-create-dirs --disable-epsv --connect-timeout 30 --retry 3 \
-  ${tls[@]+"${tls[@]}"} -u "$user" -w 'ok  %{url}\n' "${args[@]}"
+  ${tls[@]+"${tls[@]}"} -u "$user" -w 'ok  %{url}\n' "${args[@]}" || true
 echo "Finished. Any file without an \"ok\" line above was not uploaded: run the script again."
