@@ -7,6 +7,7 @@ Personal site in Kazakh, Russian and English. Built for TSIS #01 (Software Engin
 ```
 build.mjs              builds public/ from src/ (checks that all languages have the same keys)
 deploy.sh              uploads public/ to InfinityFree over FTP
+tests/site.test.mjs    18 automated checks of the built site (node:test, no dependencies)
 src/
   content/             all visible text: kk.json, ru.json, en.json
   render.mjs           HTML markup of every page
@@ -33,6 +34,7 @@ No frameworks and no npm dependencies. The build needs Node.js 18 or newer.
 ```bash
 node build.mjs                                   # rebuild public/ after any change
 python3 -m http.server 8737 --directory public   # preview at http://localhost:8737
+node --test tests/site.test.mjs                  # run the automated checks (build first)
 ```
 
 ## Deploy (InfinityFree)

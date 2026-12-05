@@ -5,6 +5,7 @@ A static personal website in three languages (kk, ru, en), hosted on InfinityFre
 
 ## Commands
 - Build: `node build.mjs` (writes `public/`; fails if a language file is missing a key or has empty text).
+- Test: `node --test tests/site.test.mjs` (run `node build.mjs` first; add a test when you add a rule).
 - Preview: `python3 -m http.server 8737 --directory public`, then open http://localhost:8737.
 
 ## Conventions
