@@ -7,7 +7,10 @@ Personal site in Kazakh, Russian and English. Built for TSIS #01 (Software Engin
 ```
 build.mjs              builds public/ from src/ (checks that all languages have the same keys)
 deploy.sh              uploads public/ to InfinityFree over FTP
-tests/site.test.mjs    18 automated checks of the built site (node:test, no dependencies)
+tests/site.test.mjs    21 automated checks of the built site (node:test, no dependencies)
+docs/
+  diagrams/            sitemap, sequence and component diagrams (Mermaid source, .mmd)
+  wireframes/          low-fidelity desktop and mobile wireframes (SVG)
 src/
   content/             all visible text: kk.json, ru.json, en.json
   render.mjs           HTML markup of every page
@@ -43,11 +46,18 @@ Live site: https://beksh-velikiy.kesug.com
 
 ```bash
 node build.mjs
-./deploy.sh <ftp-username>    # uploads public/ (with .htaccess) to htdocs/ over FTP; asks for the password
+./deploy.sh <ftp-username>    # uploads public/ (with .htaccess) to htdocs/ over FTPS; asks for the password,
+                              # prints OK/FAIL per file and exits non-zero if any upload failed
 ```
 
 `SITE_URL` in `build.mjs` holds the HTTPS address, so canonical and hreflang links are absolute.
 SSL for the free subdomain is issued by InfinityFree automatically.
+
+## Design documents
+
+The diagrams in `docs/diagrams/` are Mermaid source files (.mmd): paste one into any Mermaid
+viewer, for example mermaid.live, to see it.
+The wireframes in `docs/wireframes/` are plain SVG files.
 
 ## Credits
 

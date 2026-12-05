@@ -1,0 +1,22 @@
+%% Sequence diagram: opening the site and switching the language (Mermaid).
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant LS as localStorage
+  participant S as InfinityFree (Apache)
+  V->>B: open https://beksh-velikiy.kesug.com/
+  B->>S: GET /
+  S-->>B: index.html + lang-redirect.js
+  B->>LS: read "lang"
+  alt a language was chosen before
+    LS-->>B: kk / ru / en
+  else no saved choice
+    B->>B: first of navigator.languages that is kk, ru or en, otherwise en
+  end
+  B->>S: GET /{lang}/index.html
+  S-->>B: page in that language (lang attribute, title, description)
+  B->>B: theme-init.js: saved theme, page opens at the top
+  V->>B: clicks "Русский" in the language switcher
+  B->>LS: main.js stores lang = ru
+  B->>S: GET /ru/index.html
+  S-->>B: Russian page, opened at the top

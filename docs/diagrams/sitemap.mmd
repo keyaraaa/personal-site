@@ -1,0 +1,26 @@
+%% Sitemap of the site (Mermaid). Render: https://mermaid.live or any Mermaid viewer.
+flowchart TD
+  root["/ (index.html)<br/>language redirect + picker"]
+  kk["/kk/ Қазақша"]
+  ru["/ru/ Русский"]
+  en["/en/ English"]
+  nf["404.html<br/>page not found, links to all languages"]
+  root --> kk & ru & en
+  subgraph page["Each language page (same structure)"]
+    direction TB
+    hero["Home: name, KBTU drawing, short intro"]
+    edu["Education: KBTU, major, school + map"]
+    cou["Completed courses"]
+    ski["Skills and projects: cloud-safe-vault, video"]
+    ach["Achievements"]
+    life["Outside study: volunteering, sport"]
+    pla["Plans"]
+    con["Contact + privacy statement"]
+    hero --> edu --> cou --> ski --> ach --> life --> pla --> con
+  end
+  kk & ru & en --> hero
+  kk -. language switcher .- ru
+  ru -. language switcher .- en
+  ski -. external .-> gh["GitHub: cloud-safe-vault"]
+  life -. external .-> ig["Instagram: Zhyly Zhurek club"]
+  con -. external .-> tg["Telegram: @keyara1"]

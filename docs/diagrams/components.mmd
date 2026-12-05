@@ -1,0 +1,30 @@
+%% Component diagram (Mermaid flowchart): build time on the developer's computer, run time in the browser.
+flowchart LR
+  subgraph build["Build time (developer's computer, Node.js 18+, no packages)"]
+    direction TB
+    content["src/content/kk.json, ru.json, en.json<br/>all visible text"]
+    render["src/render.mjs<br/>HTML templates"]
+    map["src/map.mjs + src/data/KAZ.geo.json<br/>dot map of Kazakhstan"]
+    icons["src/icons/*.svg<br/>Simple Icons"]
+    builder["build.mjs<br/>checks the 3 languages have the same keys,<br/>writes public/"]
+    tests["tests/site.test.mjs<br/>21 automated checks"]
+    content --> builder
+    render --> builder
+    map --> render
+    icons --> render
+    builder --> tests
+  end
+  subgraph host["InfinityFree hosting (Apache, htdocs/)"]
+    direction TB
+    pages["kk/ ru/ en/ index.html, index.html, 404.html"]
+    assets["assets/: style.css, fonts.css, fonts, media, favicon"]
+    js["assets/js: theme-init.js, main.js, lang-redirect.js"]
+    htaccess[".htaccess<br/>HTTPS redirect, CSP, HSTS, caching, 404"]
+  end
+  subgraph browser["Run time (visitor's browser)"]
+    direction TB
+    storage["localStorage: theme, lang"]
+  end
+  builder -- "public/ uploaded with File Manager (Zip & Extract)" --> host
+  host -- HTTPS --> browser
+  js -. reads / writes .-> storage
