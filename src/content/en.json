@@ -1,0 +1,187 @@
+{
+  "lang": "en",
+  "short": "ENG",
+  "native": "English",
+  "meta": {
+    "title": "Bekarys Perdebaev — Information Systems student at KBTU",
+    "description": "Third-year Information Systems student at KBTU, now studying cybersecurity.",
+    "locale": "en_US"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "theme": "Switch theme: light or dark",
+    "language": "Site language",
+    "home": "Bekarys Perdebaev, back to the top",
+    "nav": {
+      "education": "Education",
+      "achievements": "Achievements",
+      "courses": "Courses",
+      "skills": "Skills",
+      "life": "Outside study",
+      "plans": "Plans",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "first": "Bekarys",
+    "last": "Perdebaev",
+    "lead": "“Shoot for the moon. Even if you miss, you'll land among the stars.” Literally me.",
+    "building": "Drawing of the KBTU main building on Tole Bi Street"
+  },
+  "map": {
+    "label": "Map of Kazakhstan: the way from Mangystau, where I finished school, to Almaty, where I study at KBTU",
+    "from": "Mangystau",
+    "fromNote": "school, 2013–2024",
+    "to": "Almaty",
+    "toNote": "KBTU, since 2024"
+  },
+  "education": {
+    "title": "Education",
+    "intro": "Eleven years in Mangystau, then the move to Almaty.",
+    "items": [
+      {
+        "period": "2024 — now",
+        "place": "Kazakh-British Technical University (KBTU)",
+        "detail": "School of Information Technology and Engineering (SITE), Information Systems major. Currently in the third year of my bachelor's.",
+        "where": "Almaty"
+      },
+      {
+        "period": "2013 — 2024",
+        "place": "Secondary School No. 5 named after Shogy Munaluly",
+        "detail": "Finished 11th grade in May 2024.",
+        "where": "Munaily District, Mangystau Region"
+      }
+    ]
+  },
+  "courses": {
+    "title": "Completed courses",
+    "intro": "What each course covered.",
+    "groups": [
+      {
+        "title": "Programming",
+        "items": [
+          {
+            "name": "Principles of Programming 1",
+            "text": "Procedural programming in C++: data types, bitwise operations and number systems, conditions, loops, arrays, strings, functions, recursion, structs and pointers. A separate block on the STL: vector, set, map, stack, queue, deque, iterators and <algorithm>."
+          },
+          {
+            "name": "Principles of Programming 2",
+            "text": "Python: collections, functions and lambdas, classes and inheritance, iterators and generators, modules, dates, JSON, regular expressions, files and directories. Games in Pygame (Snake, Paint), database CRUD and Git; assignments were submitted through GitHub and defended."
+          },
+          {
+            "name": "Algorithms and Data Structures",
+            "text": "Time and memory complexity, the sieve of Eratosthenes, stacks, queues and deques, binary search, search trees, heaps, sorting (heap, quick, merge), hash tables, substring search (Rabin–Karp, KMP). Graphs: BFS, DFS, topological sort, spanning trees (Kruskal, Prim), shortest paths (Dijkstra, Floyd, Bellman–Ford)."
+          },
+          {
+            "name": "Object-Oriented Programming",
+            "text": "OOP in Java: classes and objects, constructors, access modifiers, encapsulation, inheritance and polymorphism, abstract classes and interfaces. Exceptions, collections and generics, file I/O and serialization, UML class diagrams, SOLID principles and design patterns."
+          }
+        ]
+      },
+      {
+        "title": "Cloud",
+        "items": [
+          {
+            "name": "Intelligent Cloud and Data Processing based on Huawei Technologies",
+            "text": "Cloud native on Huawei technologies: containers and Docker, Kubernetes (architecture, orchestration, services, storage), Huawei Cloud container services and cloud migration, microservices and ServiceStage, service mesh with Istio, DevSecOps and CodeArts, serverless with FunctionGraph. Five labs with defences; this is where I built cloud-safe-vault."
+          }
+        ]
+      },
+      {
+        "title": "Mathematics",
+        "items": [
+          {
+            "name": "Calculus",
+            "text": "Limits and continuity, derivatives and their applications: curve sketching, extrema, L'Hôpital's rule. Indefinite and definite integrals, integration techniques, areas and volumes, sequences and series, Taylor series."
+          },
+          {
+            "name": "Linear Algebra",
+            "text": "Matrices and matrix operations, determinants, inverse matrices, rank, systems of linear equations (Gaussian elimination, Cramer's rule). Vector spaces, basis and dimension, linear transformations, eigenvalues and eigenvectors."
+          },
+          {
+            "name": "Discrete Structures",
+            "text": "Propositional and predicate logic, proof methods and mathematical induction, sets, functions and relations. Combinatorics (permutations, combinations, the pigeonhole principle), recurrence relations, graphs and trees: connectivity, Euler and Hamilton paths, colouring."
+          },
+          {
+            "name": "Statistics",
+            "text": "Probability, conditional probability and Bayes' theorem, random variables, expected value and variance, distributions (binomial, Poisson, normal). Descriptive statistics, sampling, confidence intervals, hypothesis testing, correlation and linear regression."
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills and projects",
+    "langsTitle": "Languages",
+    "toolsTitle": "Tools",
+    "projectTag": "One of my projects",
+    "projectText": "A web app with security tools that I built in the course Intelligent Cloud and Data Processing based on Huawei Technologies. It generates passwords, rates their strength, checks for leaks, and encrypts and decrypts text with a key.",
+    "projectPoints": [
+      "Leak check through Have I Been Pwned: only the first 5 characters of the SHA-1 hash ever leave.",
+      "Encryption with Fernet (AES + HMAC): the database keeps only ciphertext, and neither the text nor the key is available to us. The key is shown once, and you can come back with it later to decrypt the text.",
+      "Docker and docker-compose, pytest tests, CI on GitHub Actions with automatic deploys to Render, Kubernetes manifests, Prometheus monitoring."
+    ],
+    "projectLink": "cloud-safe-vault code on GitHub",
+    "diagramTitle": "How a password leak check works",
+    "diagram": [
+      "SHA-1 of the password",
+      "First 5 characters",
+      "Have I Been Pwned",
+      "Compare the rest"
+    ],
+    "videoTitle": "Video walkthrough of cloud-safe-vault",
+    "videoFallback": "Your browser can't play this video. Download the MP4"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "big": "2nd",
+    "bigLabel": "place at the Republican Olympiad in Informatics",
+    "text": "Like most zoomers, I got into IT simply through the internet, which I've used since I was a kid. At school I entered almost every olympiad I came across, in all kinds of subjects, even linguistics. Some went better than others, but my highest result is second place at the Republican Olympiad in Informatics, a nationwide competition."
+  },
+  "life": {
+    "title": "Outside study",
+    "volunteerTitle": "Volunteering",
+    "volunteerKbtu": "At KBTU I'm a member of the Zhyly Zhurek volunteer club.",
+    "volunteerLink": "Zhyly Zhurek on Instagram",
+    "volunteerOut": "Outside university I volunteer with another club at concerts and large events, including the Jennifer Lopez and Kanye West concerts.",
+    "sportTitle": "Sport",
+    "sport": "I go to the gym and play almost everything: football, volleyball, basketball, billiards. I walk at least 10,000 steps a day."
+  },
+  "plans": {
+    "title": "Plans",
+    "items": [
+      {
+        "when": "Now",
+        "text": "Learning cybersecurity. I used to work with a different stack; now I'm figuring out how systems get broken and how to defend them."
+      },
+      {
+        "when": "Next",
+        "text": "Finish my bachelor's at KBTU, and while still studying, find a job or at least an internship at a company in my field."
+      },
+      {
+        "when": "Later",
+        "text": "Do a master's at Nazarbayev University or abroad, and maybe move to another country. That said, living in Almaty and working here in my dream field would suit me just as well."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "The easiest way to reach me is Telegram.",
+    "linkLabel": "Message @keyara1 on Telegram",
+    "privacyTitle": "Privacy",
+    "privacy": "This site has no forms, cookies, ads or visitor counters. Fonts and icons load from this same server. Your browser stores only your chosen language and theme. I don't publish my phone number, address, grades or documents here."
+  },
+  "footer": {
+    "name": "Bekarys Perdebaev",
+    "made": "Built together with an AI assistant; every text checked by hand.",
+    "credits": "Icons: Simple Icons (CC0). Fonts: Unbounded, Onest, JetBrains Mono (SIL OFL). Map outline: Natural Earth. Project video: GitDiagram.",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist. Go back to the home page:",
+    "link": "Home page in English"
+  }
+}
