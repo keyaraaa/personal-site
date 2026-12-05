@@ -18,6 +18,6 @@ while read -r f; do
 done < <(find . -type f ! -name .DS_Store | sed 's|^\./||' | sort)
 
 echo "Uploading $(( ${#args[@]} / 3 )) files to $host/htdocs/ ..."
-curl -sS --ftp-create-dirs --connect-timeout 20 --retry 2 --fail-early \
+curl -sS --ftp-create-dirs --disable-epsv --connect-timeout 30 --retry 3 \
   ${tls[@]+"${tls[@]}"} -u "$user" -w 'ok  %{url}\n' "${args[@]}"
-echo "Done: public/ uploaded to $host/htdocs/"
+echo "Finished. Any file without an \"ok\" line above was not uploaded: run the script again."
